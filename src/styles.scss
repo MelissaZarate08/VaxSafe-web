@@ -1,1 +1,91 @@
-/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  /* Brand Colors */
+  --lilac-primary: #8B7CF6;
+  --lilac-light: #B8ADFF;
+  --lilac-dark: #6C5CE7;
+  --sky-blue: #48C7EA;
+  --sky-light: #81E0F8;
+  --sky-dark: #0EA5D4;
+  
+  /* Status */
+  --success: #2DD4A0;
+  --warning: #FBBF24;
+  --error: #FF6B8A;
+  
+  /* Dark Theme Palette */
+  --bg-navy: #0F0E2A;
+  --surface-card: #1C1A3E;
+  --surface-elevated: #252350;
+  --text-on-dark: #ECE9FF;
+  --text-muted: #9B97C5;
+  --divider: rgba(255, 255, 255, 0.08);
+  
+  /* Effects */
+  --glass-white: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg-navy);
+  color: var(--text-on-dark);
+  min-height: 100vh;
+  margin: 0;
+}
+
+/* Utilitarios de Texto */
+.gradient-text {
+  background: linear-gradient(135deg, var(--lilac-light), var(--sky-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Componentes de Botón Reutilizables */
+.btn-gradient {
+  background: linear-gradient(135deg, var(--lilac-dark), var(--lilac-primary), var(--sky-blue));
+  color: white;
+  font-weight: 700;
+  border-radius: 14px;
+  padding: 14px 24px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  &:hover { opacity: 0.9; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(108, 92, 231, 0.3); }
+  &:disabled { background: var(--text-muted); cursor: not-allowed; opacity: 0.6; transform: none; }
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  color: var(--lilac-light);
+  font-weight: 600;
+  padding: 12px 24px;
+  cursor: pointer;
+  transition: background 0.2s;
+  &:hover { background: rgba(139, 124, 246, 0.1); border-color: var(--lilac-primary); }
+}
+
+/* Formularios Glass */
+.glass-input {
+  width: 100%;
+  background: var(--glass-white);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  padding: 14px 16px;
+  color: var(--text-on-dark);
+  font-size: 14px;
+  transition: border-color 0.2s;
+  &::placeholder { color: var(--text-muted); }
+  &:focus { border-color: var(--lilac-primary); outline: none; }
+}
+
+/* Scrollbar Personalizada */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-navy); }
+::-webkit-scrollbar-thumb { background: var(--divider); border-radius: 3px; }
